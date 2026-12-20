@@ -337,10 +337,10 @@ $('tbtn').addEventListener('click',async()=>{
     const snap=await F.getDoc(F.doc(db,'messages',raw));
     if(!snap.exists()){say('لم نجد رسالة بهذا الرقم. تأكدي من الرقم.');return}
     const d=snap.data(),when=x=>x&&x.toDate?x.toDate().toLocaleDateString('ar-SA'):'';
-    say('وصلت رسالتك ("'+d.type+'") إلى المدرسة بتاريخ '+when(d.createdAt)+(d.reply?' وتم الرد عليها:':' وهي قيد المراجعة.'));
+    say('وصلت رسالتك ("'+d.type+'") إلى المعلمة بتاريخ '+when(d.createdAt)+(d.reply?' وتم الرد عليها:':' وهي قيد المراجعة.'));
     if(d.reply){
       const r=document.createElement('div');r.className='reply';
-      const h=document.createElement('b');h.textContent='رد المدرسة';
+      const h=document.createElement('b');h.textContent='رد المعلمة';
       const t=document.createElement('p');t.textContent=d.reply;
       r.append(h,t);box.appendChild(r);
     }
